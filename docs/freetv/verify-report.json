@@ -1,5 +1,5 @@
 {
- "verified_at": "2026-10-19T08:01:34+00:00",
+ "verified_at": "2026-10-26T08:01:59+00:00",
  "sources": {
   "freetv": [
    {
@@ -14,9 +14,9 @@
     "name": "A2 CNN Albania",
     "group": "Albania",
     "url": "https://tv.a2news.com/live/smil:a2cnnweb.stream.smil/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 60",
+    "attempts": 3
    },
    {
     "name": "AlbKanale Music TV Ⓢ",
@@ -38,9 +38,9 @@
     "name": "CNA",
     "group": "Albania",
     "url": "https://live1.mediadesk.al/cnatvlive.m3u8",
-    "result": "flaky",
-    "why": "curl 60",
-    "attempts": 3
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
    },
    {
     "name": "News 24 Ⓢ",
@@ -54,9 +54,9 @@
     "name": "Ora News",
     "group": "Albania",
     "url": "https://live1.mediadesk.al/oranews.m3u8",
-    "result": "flaky",
-    "why": "curl 60",
-    "attempts": 3
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
    },
    {
     "name": "Panorama TV Ⓢ",
@@ -190,9 +190,9 @@
     "name": "TV Universidad",
     "group": "Argentina",
     "url": "https://stratus.stream.cespi.unlp.edu.ar/hls/tvunlp.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "El Trece",
@@ -238,8 +238,8 @@
     "name": "Kentron TV Ⓢ",
     "group": "Armenia",
     "url": "http://stream.mcquack.net/39/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -542,16 +542,16 @@
     "name": "AZTV Ⓢ",
     "group": "Azerbaijan",
     "url": "https://str.yodacdn.net/azertv/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "blocked",
+    "why": "http 403",
     "attempts": 1
    },
    {
     "name": "Baku TV",
     "group": "Azerbaijan",
     "url": "https://rtmp.baku.tv/hls/bakutv.m3u8",
-    "result": "blocked",
-    "why": "http 403",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -574,16 +574,16 @@
     "name": "Mədəniyyət TV Ⓢ",
     "group": "Azerbaijan",
     "url": "https://str.yodacdn.net/medeniyyettele/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "blocked",
+    "why": "http 403",
     "attempts": 1
    },
    {
     "name": "Xəzər Xəbər",
     "group": "Azerbaijan",
     "url": "https://www.xezerxeber.az/stream/index.m3u8",
-    "result": "blocked",
-    "why": "http 403",
+    "result": "dead",
+    "why": "http 410",
     "attempts": 1
    },
    {
@@ -598,8 +598,8 @@
     "name": "Первый Информацыйнный",
     "group": "Belarus",
     "url": "https://ngtrk.dc.beltelecom.by/ngtrk/smil:informacionnyy.smil/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -614,9 +614,9 @@
     "name": "Беларусь 2",
     "group": "Belarus",
     "url": "https://edge55.dc.beltelecom.by/ngtrk/smil:belarus2.smil/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 52",
+    "attempts": 3
    },
    {
     "name": "Беларусь 3",
@@ -630,9 +630,9 @@
     "name": "ОНТ Ⓢ",
     "group": "Belarus",
     "url": "https://ngtrk.dc.beltelecom.by/ngtrk/smil:ont.smil/playlist.m3u8",
-    "result": "flaky",
-    "why": "http 504",
-    "attempts": 3
+    "result": "dead",
+    "why": "not media",
+    "attempts": 1
    },
    {
     "name": "Беларусь 5",
@@ -646,8 +646,8 @@
     "name": "СТВ",
     "group": "Belarus",
     "url": "https://ctv.dc.beltelecom.by/ctv/ctv.stream/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -694,8 +694,8 @@
     "name": "Belarus 4 Vitebsk Ⓢ",
     "group": "Belarus",
     "url": "https://ngtrk.dc.beltelecom.by/vtv/bt4.stream/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -854,8 +854,8 @@
     "name": "RTRS PLUS Ⓢ",
     "group": "Bosnia and Herzegovina",
     "url": "https://pluslive.rtrs.tv/plus/plus/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "blocked",
+    "why": "http 403",
     "attempts": 1
    },
    {
@@ -888,14 +888,6 @@
     "url": "http://glasdrine.cutuk.net:8081/433ssdsw/GlasDrineSD/playlist.m3u8",
     "result": "flaky",
     "why": "curl 28",
-    "attempts": 3
-   },
-   {
-    "name": "Sevdah Ⓢ",
-    "group": "Bosnia and Herzegovina",
-    "url": "https://restreamer2.tnt.ba/hls/stream.m3u8",
-    "result": "flaky",
-    "why": "curl 60",
     "attempts": 3
    },
    {
@@ -1006,9 +998,9 @@
     "name": "TVE RS",
     "group": "Brazil",
     "url": "http://streaming.procergs.com.br:1935/tve/stve/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "TV Cultura",
@@ -1027,30 +1019,6 @@
     "attempts": 1
    },
    {
-    "name": "bTV",
-    "group": "Bulgaria",
-    "url": "http://213.91.179.28:8000/play/a03w",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
-   },
-   {
-    "name": "Nova TV",
-    "group": "Bulgaria",
-    "url": "http://213.91.179.28:8000/play/a03l",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
-   },
-   {
-    "name": "Bulgaria On Air",
-    "group": "Bulgaria",
-    "url": "http://213.91.179.28:8000/play/a05x",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
-   },
-   {
     "name": "BNT2",
     "group": "Bulgaria",
     "url": "https://shift03.isp.bg/BNT2_HD/index.m3u8",
@@ -1064,14 +1032,6 @@
     "url": "https://shift03.isp.bg/BNT3_HD/index.m3u8",
     "result": "ok",
     "format": "hls-ts",
-    "attempts": 1
-   },
-   {
-    "name": "Nova News",
-    "group": "Bulgaria",
-    "url": "http://213.91.179.28:8000/play/a063",
-    "result": "dead",
-    "why": "http 404",
     "attempts": 1
    },
    {
@@ -1214,9 +1174,9 @@
     "name": "Télé Québec",
     "group": "Canada",
     "url": "https://bcovlive-a.akamaihd.net/575d86160eb143458d51f7ab187a4e68/us-east-1/6101674910001/playlist.m3u8",
-    "result": "flaky",
-    "why": "http 503",
-    "attempts": 3
+    "result": "dead",
+    "why": "http 400",
+    "attempts": 1
    },
    {
     "name": "Savoir Média",
@@ -1275,6 +1235,46 @@
     "attempts": 1
    },
    {
+    "name": "TV+",
+    "group": "Chile",
+    "url": "https://jireh-8-hls-video-us-isp.dps.live/hls-video/ey6283je82983je9823je8jowowiekldk9838274/tvmas/tvmas.smil/playlist.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "UChile TV",
+    "group": "Chile",
+    "url": "https://unlimited1-us.dps.live/uchiletv/uchiletv.smil/playlist.m3u8",
+    "result": "blocked",
+    "why": "http 403",
+    "attempts": 1
+   },
+   {
+    "name": "El Pingüino TV",
+    "group": "Chile",
+    "url": "https://redirector.rudo.video/hls-video/339f69c6122f6d8f4574732c235f09b7683e31a5/pinguinotv/pinguinotv.smil/playlist.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "SoloTV",
+    "group": "Chile",
+    "url": "https://stream.making.cl/memfs/ee909361-73e9-4e74-8391-5f1b0b8006c2.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Bio Bio TV",
+    "group": "Chile",
+    "url": "https://redirector.rudo.video/hls-video/339f69c6122f6d8f4574732c235f09b7683e31a5/bbtv/bbtv.smil/playlist.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
     "name": "TVN Ⓖ",
     "group": "Chile",
     "url": "https://iptv2.intersurtv.cl/TVN/index.m3u8",
@@ -1307,17 +1307,9 @@
     "attempts": 1
    },
    {
-    "name": "Canal 13",
+    "name": "TVN 3",
     "group": "Chile",
-    "url": "https://redirector.dps.live/hls/13cl/playlist.m3u8",
-    "result": "blocked",
-    "why": "http 403",
-    "attempts": 1
-   },
-   {
-    "name": "TV+",
-    "group": "Chile",
-    "url": "https://jireh-8-hls-video-us-isp.dps.live/hls-video/ey6283je82983je9823je8jowowiekldk9838274/tvmas/tvmas.smil/playlist.m3u8",
+    "url": "https://mdstrm.com/live-stream-playlist/5653641561b4eba30a7e4929.m3u8",
     "result": "ok",
     "format": "hls-ts",
     "attempts": 1
@@ -1331,9 +1323,25 @@
     "attempts": 1
    },
    {
-    "name": "UChile TV",
+    "name": "Chilevisión Noticias",
     "group": "Chile",
-    "url": "https://unlimited1-us.dps.live/uchiletv/uchiletv.smil/playlist.m3u8",
+    "url": "https://redirector.rudo.video/hls-video/10b92cafdf3646cbc1e727f3dc76863621a327fd/chvn/chvn.smil/playlist.m3u8",
+    "result": "blocked",
+    "why": "http 403",
+    "attempts": 1
+   },
+   {
+    "name": "Chilevisión Deportes Ⓖ",
+    "group": "Chile",
+    "url": "https://redirector.rudo.video/hls-video/10b92cafdf3646cbc1e727f3dc76863621a327fd/chvdeportes/chvdeportes.smil/playlist.m3u8",
+    "result": "blocked",
+    "why": "http 403",
+    "attempts": 1
+   },
+   {
+    "name": "Canal 13",
+    "group": "Chile",
+    "url": "https://redirector.dps.live/hls/13cl/playlist.m3u8",
     "result": "blocked",
     "why": "http 403",
     "attempts": 1
@@ -1374,8 +1382,8 @@
     "name": "13 Kids",
     "group": "Chile",
     "url": "https://origin.dpsgo.com/ssai/event/LhHrVtyeQkKZ-Ye_xEU75g/master.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -1395,51 +1403,11 @@
     "attempts": 1
    },
    {
-    "name": "El Pingüino TV",
-    "group": "Chile",
-    "url": "https://redirector.rudo.video/hls-video/339f69c6122f6d8f4574732c235f09b7683e31a5/pinguinotv/pinguinotv.smil/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
-   },
-   {
-    "name": "UCL",
-    "group": "Chile",
-    "url": "https://redirector.rudo.video/hls-video/c54ac2799874375c81c1672abb700870537c5223/ucl/ucl.smil/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
-   },
-   {
     "name": "Deportes13 Ⓖ",
     "group": "Chile",
     "url": "https://redirector.rudo.video/hls-video/ey6283je82983je9823je8jowowiekldk9838274/13d/13d.smil/playlist.m3u8",
     "result": "dead",
     "why": "http 404",
-    "attempts": 1
-   },
-   {
-    "name": "TVN 3",
-    "group": "Chile",
-    "url": "https://mdstrm.com/live-stream-playlist/5653641561b4eba30a7e4929.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
-   },
-   {
-    "name": "Chilevisión Noticias",
-    "group": "Chile",
-    "url": "https://redirector.rudo.video/hls-video/10b92cafdf3646cbc1e727f3dc76863621a327fd/chvn/chvn.smil/playlist.m3u8",
-    "result": "blocked",
-    "why": "http 403",
-    "attempts": 1
-   },
-   {
-    "name": "SoloTV",
-    "group": "Chile",
-    "url": "https://stream.making.cl/memfs/ee909361-73e9-4e74-8391-5f1b0b8006c2.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -1451,9 +1419,17 @@
     "attempts": 1
    },
    {
-    "name": "Bio Bio TV",
+    "name": "Mega 2",
     "group": "Chile",
-    "url": "https://redirector.rudo.video/hls-video/339f69c6122f6d8f4574732c235f09b7683e31a5/bbtv/bbtv.smil/playlist.m3u8",
+    "url": "http://15.204.196.147:22880/MEGA2-MEGAMEDIA-EE.UU-PROVEEDOR/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Meganoticias",
+    "group": "Chile",
+    "url": "http://15.204.196.147:22880/MEGANOTICIA-MEGAMEDIA-EE.UU-PROVEEDOR/video.m3u8",
     "result": "ok",
     "format": "hls-ts",
     "attempts": 1
@@ -1806,9 +1782,9 @@
     "name": "Kanal Ri",
     "group": "Croatia",
     "url": "https://live.kanal-ri.click/LiveApp/streams/B6HK3voDwNsRQoLm1124882102135504.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 60",
+    "attempts": 3
    },
    {
     "name": "TV Nova",
@@ -1822,16 +1798,16 @@
     "name": "Diadora",
     "group": "Croatia",
     "url": "https://diadoratv.stream/live/diadora/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 60",
+    "attempts": 3
    },
    {
     "name": "TV Jadran",
     "group": "Croatia",
     "url": "https://tvjadran.stream.agatin.hr:3412/live/tvjadranlive.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -1870,25 +1846,25 @@
     "name": "RIK 1 Ⓢ",
     "group": "Cyprus",
     "url": "http://213.7.216.229:8888/udp/239.23.0.1:1234",
-    "result": "ok",
-    "format": "progressive-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "RIK 2 Ⓢ",
     "group": "Cyprus",
     "url": "http://213.7.216.229:8888/udp/239.23.0.2:1234",
-    "result": "ok",
-    "format": "progressive-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "RIK HD",
     "group": "Cyprus",
     "url": "http://213.7.216.229:8888/udp/239.23.0.5:1234",
-    "result": "ok",
-    "format": "progressive-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "RIK Sat",
@@ -1910,8 +1886,8 @@
     "name": "Kibris TV",
     "group": "Cyprus",
     "url": "https://old.kuzeykibris.tv/m3u8/kktv.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -1934,16 +1910,16 @@
     "name": "TV Nova Ⓢ",
     "group": "Czech Republic",
     "url": "https://sktv.mxnticek.eu/new/stream.php?ch=Nova",
-    "result": "dead",
-    "why": "web page, not a stream",
+    "result": "ok",
+    "format": "hls-aes",
     "attempts": 1
    },
    {
     "name": "Nova Cinema",
     "group": "Czech Republic",
     "url": "https://sktv.mxnticek.eu/new/stream.php?ch=NovaCinema",
-    "result": "ok",
-    "format": "hls-aes",
+    "result": "dead",
+    "why": "bad url",
     "attempts": 1
    },
    {
@@ -1998,16 +1974,16 @@
     "name": "Prima Krimi",
     "group": "Czech Republic",
     "url": "https://sktv.mxnticek.eu/new/stream.php?ch=PrimaKrimi",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-aes",
     "attempts": 1
    },
    {
     "name": "Prima MAX",
     "group": "Czech Republic",
     "url": "https://sktv.mxnticek.eu/new/stream.php?ch=PrimaMax",
-    "result": "ok",
-    "format": "hls-aes",
+    "result": "dead",
+    "why": "http 404",
     "attempts": 1
    },
    {
@@ -2126,8 +2102,8 @@
     "name": "UTV",
     "group": "Czech Republic",
     "url": "https://vysilani.zaktv.cz/broadcast/hls/utv/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "http 404",
     "attempts": 1
    },
    {
@@ -2262,9 +2238,9 @@
     "name": "Al Qahera News",
     "group": "Egypt",
     "url": "https://bcovlive-a.akamaihd.net/d30cbb3350af4cb7a6e05b9eb1bfd850/eu-west-1/6057955906001/playlist.m3u8",
-    "result": "flaky",
-    "why": "http 503",
-    "attempts": 3
+    "result": "dead",
+    "why": "http 400",
+    "attempts": 1
    },
    {
     "name": "Alhayat TV",
@@ -2430,9 +2406,9 @@
     "name": "MTV3",
     "group": "Finland",
     "url": "https://live-fi.tvkaista.net/mtv3/live.m3u8?src=freetv",
-    "result": "flaky",
-    "why": "curl 28",
-    "attempts": 3
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 2
    },
    {
     "name": "Nelonen",
@@ -2464,7 +2440,7 @@
     "url": "https://live-fi.tvkaista.net/tv5/live.m3u8?src=freetv",
     "result": "dead",
     "why": "http 404",
-    "attempts": 2
+    "attempts": 1
    },
    {
     "name": "Liv",
@@ -2478,8 +2454,8 @@
     "name": "Jim",
     "group": "Finland",
     "url": "https://live-fi.tvkaista.net/jim/live.m3u8?src=freetv",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -2518,9 +2494,9 @@
     "name": "Hero",
     "group": "Finland",
     "url": "https://live-fi.tvkaista.net/hero/live.m3u8?src=freetv",
-    "result": "flaky",
-    "why": "curl 28",
-    "attempts": 3
+    "result": "dead",
+    "why": "http 404",
+    "attempts": 1
    },
    {
     "name": "Frii",
@@ -2534,8 +2510,8 @@
     "name": "Alfa Ⓢ",
     "group": "Finland",
     "url": "https://irrtv2.digitacdn.net/live/ott/irrtv/playlist.m3u8?organizationId=229401409&suiteItemId=230439940",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -2566,8 +2542,8 @@
     "name": "OnniTV",
     "group": "Finland",
     "url": "https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8?organizationId=83459409&suiteItemId=83459780",
-    "result": "dead",
-    "why": "not media",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -3408,7 +3384,7 @@
     "url": "https://live20.bozztv.com/akamaissh101/ssh101/eurotvlive/playlist.m3u8",
     "result": "ok",
     "format": "hls-ts",
-    "attempts": 1
+    "attempts": 2
    },
    {
     "name": "Gnomi",
@@ -3454,8 +3430,8 @@
     "name": "Hlektra",
     "group": "Greece",
     "url": "https://live20.bozztv.com/giatv/giatv-hlektratv/hlektratv/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "http 404",
     "attempts": 1
    },
    {
@@ -3478,8 +3454,8 @@
     "name": "Lychnos",
     "group": "Greece",
     "url": "https://thor.mental-media.gr:19360/imp/imp.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -3555,14 +3531,6 @@
     "attempts": 3
    },
    {
-    "name": "Start",
-    "group": "Greece",
-    "url": "https://live.cast-control.eu/StartMedia/StartMedia/playlist.m3u8",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
-   },
-   {
     "name": "Center TV",
     "group": "Greece",
     "url": "https://eu1.streams.gr:8081/centertv/index.m3u8",
@@ -3577,14 +3545,6 @@
     "result": "ok",
     "format": "hls-ts",
     "attempts": 1
-   },
-   {
-    "name": "Thraki Net TV",
-    "group": "Greece",
-    "url": "https://cdn.onestreaming.com/thrakinettv/thrakinettv/playlist.m3u8",
-    "result": "flaky",
-    "why": "curl 60",
-    "attempts": 3
    },
    {
     "name": "Creta",
@@ -3638,8 +3598,8 @@
     "name": "RTHK TV 31",
     "group": "Hong Kong",
     "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
-    "result": "blocked",
-    "why": "http 403",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -3675,6 +3635,158 @@
     "attempts": 1
    },
    {
+    "name": "M4 Sport Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/M4_Sport_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "M1 Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/M1_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "M2 / Petőfi TV Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/M2_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "M5 Hungary Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/M5_HD/index.m3u8",
+    "result": "dead",
+    "why": "http 404",
+    "attempts": 1
+   },
+   {
+    "name": "Duna TV Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/Duna_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Hír TV",
+    "group": "Hungary",
+    "url": "https://video11.videa.hu/static/live/8.3754346.2530409.1.0.1.1/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "RTL Klub",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/RTL_HD/index.m3u8",
+    "result": "dead",
+    "why": "http 404",
+    "attempts": 1
+   },
+   {
+    "name": "TV2",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/TV2_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "ATV",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/ATV_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "TV4",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/TV4_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Cool",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/Cool_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Spektrum Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/Spektrum_HD/index.m3u8",
+    "result": "dead",
+    "why": "http 404",
+    "attempts": 1
+   },
+   {
+    "name": "Spektrum Home Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/Spektrum_Home_HD/index.m3u8",
+    "result": "dead",
+    "why": "http 404",
+    "attempts": 1
+   },
+   {
+    "name": "Galaxy4 Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/Galaxy4_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "DTV Ⓖ",
+    "group": "Hungary",
+    "url": "https://cloudfront44.lexanetwork.com:1344/relay44_1/livestream002.sdp/playlist.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Sport1 Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/Sport_1_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Sport2 Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/Sport_2_HD/index.m3u8",
+    "result": "dead",
+    "why": "http 404",
+    "attempts": 1
+   },
+   {
+    "name": "FEM3 (TV2 Klub)",
+    "group": "Hungary",
+    "url": "http://88.212.15.17/live/test_fem3_atktv/playlist.m3u8",
+    "result": "dead",
+    "why": "http 404",
+    "attempts": 1
+   },
+   {
+    "name": "Viasat 6",
+    "group": "Hungary",
+    "url": "http://88.212.15.17/live/viasat6/index.m3u8",
+    "result": "dead",
+    "why": "http 404",
+    "attempts": 1
+   },
+   {
     "name": "EWTN TV",
     "group": "Hungary",
     "url": "https://hls.iptvservice.eu/hls/ewtn-hd.m3u8",
@@ -3707,11 +3819,155 @@
     "attempts": 1
    },
    {
+    "name": "Kossuth Rádió",
+    "group": "Hungary",
+    "url": "https://budapest-cache-1.antik.sk/live/kossuth_radio/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Petőfi Rádió",
+    "group": "Hungary",
+    "url": "https://budapest-cache-1.antik.sk/live/petofi_radio/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Bartók Rádió",
+    "group": "Hungary",
+    "url": "https://budapest-cache-1.antik.sk/live/bartok_radio/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Dankó Rádió",
+    "group": "Hungary",
+    "url": "https://icast.connectmedia.hu/4747/mr7.aac",
+    "result": "ok",
+    "format": "progressive-adts",
+    "attempts": 1
+   },
+   {
+    "name": "Rádió1",
+    "group": "Hungary",
+    "url": "https://budapest-cache-1.antik.sk/live/radio_1/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Retró Rádió",
+    "group": "Hungary",
+    "url": "https://budapest-cache-1.antik.sk/live/retro/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "90.9 Jazzy FM",
+    "group": "Hungary",
+    "url": "https://budapest-cache-1.antik.sk/live/jazzy/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Juventus Rádió",
+    "group": "Hungary",
+    "url": "https://budapest-cache-1.antik.sk/live/juventus/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Hír FM",
+    "group": "Hungary",
+    "url": "https://budapest-cache-1.antik.sk/live/hir_rm/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Spirit FM",
+    "group": "Hungary",
+    "url": "https://budapest-cache-1.antik.sk/live/spirit_fm/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Sláger FM",
+    "group": "Hungary",
+    "url": "https://budapest-cache-1.antik.sk/live/slager/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Film+",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/Film+_HD/index.m3u8",
+    "result": "dead",
+    "why": "http 404",
+    "attempts": 1
+   },
+   {
+    "name": "Izaura TV Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/Izaura_TV_HD/index.m3u8",
+    "result": "dead",
+    "why": "http 404",
+    "attempts": 1
+   },
+   {
+    "name": "Film4 Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/Film4_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Mozi+ Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/Mozi+_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "AMC Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/AMC_HD/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "TV Paprika Ⓖ",
+    "group": "Hungary",
+    "url": "http://141.94.193.53:80/TV_Paprika_HD/index.m3u8",
+    "result": "dead",
+    "why": "http 404",
+    "attempts": 1
+   },
+   {
+    "name": "Euronews Hungarian",
+    "group": "Hungary",
+    "url": "https://cdn-euronews.akamaized.net/live/eds/euronews-hu/25075/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
     "name": "Parlamenti közvetítés",
     "group": "Hungary",
     "url": "https://plenaris.parlament.hu:446/edgelive/smil:mkogyplen.smil/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "http 404",
     "attempts": 1
    },
    {
@@ -4136,14 +4392,14 @@
     "url": "https://ncdn.telewebion.ir/ofogh/live/playlist.m3u8",
     "result": "ok",
     "format": "hls-ts",
-    "attempts": 2
+    "attempts": 1
    },
    {
     "name": "IRIB Varzesh",
     "group": "Iran",
     "url": "https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "blocked",
+    "why": "http 451",
     "attempts": 1
    },
    {
@@ -4168,7 +4424,7 @@
     "url": "https://ncdn.telewebion.ir/nasim/live/playlist.m3u8",
     "result": "ok",
     "format": "hls-ts",
-    "attempts": 2
+    "attempts": 1
    },
    {
     "name": "IRIB Omid Ⓢ",
@@ -4558,8 +4814,8 @@
     "name": "כאן חינוכית",
     "group": "Israel",
     "url": "http://stream.mcquack.net/378/index.m3u8",
-    "result": "dead",
-    "why": "variant not a playlist",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -4567,7 +4823,7 @@
     "group": "Israel",
     "url": "http://stream.mcquack.net/48/index.m3u8",
     "result": "dead",
-    "why": "not media",
+    "why": "variant not a playlist",
     "attempts": 1
    },
    {
@@ -5294,8 +5550,8 @@
     "name": "4 You Tv",
     "group": "Italy",
     "url": "https://streamsrv2.nets-sr.com:19360/4youtv/4youtv.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "http 404",
     "attempts": 1
    },
    {
@@ -5374,8 +5630,8 @@
     "name": "Antenna Sud",
     "group": "Italy",
     "url": "https://live-antennasud.cdn.netrw.it/antennasud/hls/ccr/antennasud/master.m3u8",
-    "result": "dead",
-    "why": "segment not media",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -5471,15 +5727,15 @@
     "group": "Italy",
     "url": "https://635320cd397eb.streamlock.net/live/calabriaunolive/playlist.m3u8",
     "result": "flaky",
-    "why": "curl 28",
+    "why": "curl 60",
     "attempts": 3
    },
    {
     "name": "Calabria tv",
     "group": "Italy",
     "url": "https://64b16f23efbee.streamlock.net/calabriatv/calabriatv/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "http 404",
     "attempts": 1
    },
    {
@@ -5710,9 +5966,9 @@
     "name": "Equos Tv",
     "group": "Italy",
     "url": "https://dacastmmd.mmdlive.lldns.net/dacastmmd/2824fb123d5e44b797232c7abf8195da/playlist.m3u8",
-    "result": "flaky",
-    "why": "curl 28",
-    "attempts": 3
+    "result": "dead",
+    "why": "curl 6",
+    "attempts": 2
    },
    {
     "name": "Espansione Tv",
@@ -5846,9 +6102,9 @@
     "name": "Globus Television",
     "group": "Italy",
     "url": "https://cdn.cubws.com/live/globus.m3u8",
-    "result": "flaky",
-    "why": "http 521",
-    "attempts": 3
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
    },
    {
     "name": "Gold Tv",
@@ -6094,9 +6350,9 @@
     "name": "Minformo Tv",
     "group": "Italy",
     "url": "https://5db313b643fd8.streamlock.net:443/MinformoTV/MinformoTV/playlist.m3u8",
-    "result": "flaky",
-    "why": "curl 28",
-    "attempts": 3
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
    },
    {
     "name": "Motori Tv",
@@ -6134,16 +6390,16 @@
     "name": "Nuova Tv 1",
     "group": "Italy",
     "url": "https://nuovatv.net:8443/tv/stream.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "http 404",
     "attempts": 1
    },
    {
     "name": "Nuova Tv 2",
     "group": "Italy",
     "url": "https://nuovatv.net:8443/tv2/stream.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "http 404",
     "attempts": 1
    },
    {
@@ -6159,7 +6415,7 @@
     "group": "Italy",
     "url": "https://streaming.softwarecreation.it/Odeon/Odeon/manifest.m3u8",
     "result": "flaky",
-    "why": "curl 60",
+    "why": "curl 28",
     "attempts": 3
    },
    {
@@ -6198,9 +6454,9 @@
     "name": "Ora Tv",
     "group": "Italy",
     "url": "https://5db313b643fd8.streamlock.net/OraTv/OraTv/playlist.m3u8",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "Orler Tv",
@@ -6582,9 +6838,9 @@
     "name": "Radio Televisione Sarda",
     "group": "Italy",
     "url": "https://stream.ejatv.com/memfs/dff807e1-b3b2-49f5-92d6-5b178be4eb6d.m3u8",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "Radio Tivù Azzurra",
@@ -6846,8 +7102,8 @@
     "name": "Sesta Rete",
     "group": "Italy",
     "url": "https://stream10.xdevel.com/video0s977089-1792/stream/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "http 404",
     "attempts": 1
    },
    {
@@ -7198,8 +7454,8 @@
     "name": "Tele Laser",
     "group": "Italy",
     "url": "https://585b674743bbb.streamlock.net/9022/9022/playlist.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -7294,9 +7550,9 @@
     "name": "Tele Nostra",
     "group": "Italy",
     "url": "https://13574-8.b.cdn12.com/hls/f099fa8883.ulive/_c/master.m3u8",
-    "result": "dead",
-    "why": "curl 6",
-    "attempts": 2
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "Tele Occidente",
@@ -7462,9 +7718,9 @@
     "name": "Tele Sud Puglia",
     "group": "Italy",
     "url": "https://64b16f23efbee.streamlock.net/telesud/telesud/playlist.m3u8",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "Tele Tricolore",
@@ -7550,17 +7806,17 @@
     "name": "Telecity Lombardia",
     "group": "Italy",
     "url": "https://64b16f23efbee.streamlock.net/telecitylombardia/telecitylombardia/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "Telecity Piemonte",
     "group": "Italy",
     "url": "https://64b16f23efbee.streamlock.net/telecitypiemonte/telecitypiemonte/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "Telecity Valle D'Aosta",
@@ -7686,16 +7942,16 @@
     "name": "Teleromagna",
     "group": "Italy",
     "url": "https://livetr.teleromagna.it/teleromagna/live/playlist.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
     "name": "Teleromagna 24",
     "group": "Italy",
     "url": "https://livetr.teleromagna.it/mia/live/playlist.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -7830,8 +8086,8 @@
     "name": "Tv Yes",
     "group": "Italy",
     "url": "https://stream1.aswifi.it/radioyes/live/index.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -7911,7 +8167,7 @@
     "group": "Italy",
     "url": "https://live.ipstream.it/vb33/vb33.stream/playlist.m3u8",
     "result": "dead",
-    "why": "http 404",
+    "why": "web page, not a stream",
     "attempts": 1
    },
    {
@@ -8043,7 +8299,31 @@
     "attempts": 3
    },
    {
-    "name": "NHK総合 (東京)",
+    "name": "K2",
+    "group": "Italy",
+    "url": "https://d1pmpe0hs35ka5.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-39hsskpppgf72/K2_IT.m3u8",
+    "result": "blocked",
+    "why": "http 403",
+    "attempts": 1
+   },
+   {
+    "name": "Frisbee",
+    "group": "Italy",
+    "url": "https://d6m7lubks416z.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-zmbstsedxme9s/Frisbee_IT.m3u8",
+    "result": "blocked",
+    "why": "http 403",
+    "attempts": 1
+   },
+   {
+    "name": "Canale 58",
+    "group": "Italy",
+    "url": "https://dotfvxkfj90ca.cloudfront.net/live/canale58_aac/master.m3u8",
+    "result": "blocked",
+    "why": "http 403",
+    "attempts": 1
+   },
+   {
+    "name": "NHK総合 (東京) Ⓖ",
     "group": "日本 / Japan",
     "url": "https://nhk4.mov3.co/hls/nhk.m3u8",
     "result": "blocked",
@@ -8051,7 +8331,15 @@
     "attempts": 1
    },
    {
-    "name": "テレビ朝日",
+    "name": "日本テレビ Ⓖ",
+    "group": "日本 / Japan",
+    "url": "https://ntv5.mov3.co/hls/ntv.m3u8",
+    "result": "blocked",
+    "why": "http 403",
+    "attempts": 1
+   },
+   {
+    "name": "テレビ朝日 Ⓖ",
     "group": "日本 / Japan",
     "url": "https://tvasahi.mov3.co/hls/tvasahi.m3u8",
     "result": "blocked",
@@ -8059,7 +8347,7 @@
     "attempts": 1
    },
    {
-    "name": "TBSテレビ",
+    "name": "TBSテレビ Ⓖ",
     "group": "日本 / Japan",
     "url": "https://tbs5.mov3.co/hls/tbs.m3u8",
     "result": "blocked",
@@ -8067,7 +8355,7 @@
     "attempts": 1
    },
    {
-    "name": "テレビ東京",
+    "name": "テレビ東京 Ⓖ",
     "group": "日本 / Japan",
     "url": "https://tvtokyo.mov3.co/hls/tvtokyo.m3u8",
     "result": "blocked",
@@ -8075,7 +8363,7 @@
     "attempts": 1
    },
    {
-    "name": "フジテレビ",
+    "name": "フジテレビ Ⓖ",
     "group": "日本 / Japan",
     "url": "https://fujitv4.mov3.co/hls/fujitv.m3u8",
     "result": "blocked",
@@ -8118,8 +8406,8 @@
     "name": "ウェザーニュースLiVE",
     "group": "日本 / Japan",
     "url": "https://rch01e-alive-hls.akamaized.net/38fb45b25cdb05a1/out/v1/4e907bfabc684a1dae10df8431a84d21/index.m3u8",
-    "result": "dead",
-    "why": "not media",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -8166,8 +8454,8 @@
     "name": "Qazaqstan",
     "group": "Kazakhstan",
     "url": "https://qazaqstantv-stream.qazcdn.com/international/international/playlist.m3u8",
-    "result": "dead",
-    "why": "variant not a playlist",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -8254,8 +8542,8 @@
     "name": "KBC TV",
     "group": "Korea",
     "url": "https://vod.ikbc.co.kr/KBCTV/tv/playlist.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -8270,9 +8558,9 @@
     "name": "UBC TV",
     "group": "Korea",
     "url": "https://stream.ubc.co.kr/hls/ubctvstream/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "JTV TV",
@@ -8366,17 +8654,17 @@
     "name": "ReTV",
     "group": "Latvia",
     "url": "https://retv2132.bstrm.net/slive/_definst_/retv_retv_channel_5k7_42787_default_891_hls.smil/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
     "name": "TV Jūrmala",
     "group": "Latvia",
     "url": "https://air.star.lv/TV_Jurmala_multistream/index.m3u8",
-    "result": "blocked",
-    "why": "http 403",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 7",
+    "attempts": 3
    },
    {
     "name": "Vidusdaugavas Televīzija",
@@ -8507,6 +8795,22 @@
     "attempts": 3
    },
    {
+    "name": "ALWifak News TV",
+    "group": "Lebanon",
+    "url": "http://alwifaklive.info:1935/live/myStream/playlist.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Arabica TV",
+    "group": "Lebanon",
+    "url": "http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
     "name": "LRT TV",
     "group": "Lithuania",
     "url": "http://stream.mcquack.net/31/index.m3u8",
@@ -8542,24 +8846,24 @@
     "name": "LRT Plius",
     "group": "Lithuania",
     "url": "http://stream.mcquack.net/353/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
     "name": "TV3 Ⓢ",
     "group": "Lithuania",
     "url": "http://stream.mcquack.net/29/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "variant not a playlist",
     "attempts": 1
    },
    {
     "name": "TV6 Ⓢ",
     "group": "Lithuania",
     "url": "http://stream.mcquack.net/375/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "blocked",
+    "why": "http 403",
     "attempts": 1
    },
    {
@@ -8574,8 +8878,8 @@
     "name": "LNK",
     "group": "Lithuania",
     "url": "http://stream.mcquack.net/30/index.m3u8",
-    "result": "dead",
-    "why": "not media",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -9302,8 +9606,8 @@
     "name": "Advocate Broadcasting Network",
     "group": "Nigeria",
     "url": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_045/Stream/playlist.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -9334,8 +9638,8 @@
     "name": "Silverbird News 24",
     "group": "Nigeria",
     "url": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_029/Stream/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "http 404",
     "attempts": 1
    },
    {
@@ -9384,6 +9688,14 @@
     "url": "https://kctv.koryofront.org/stream/ryongnamsan/index.m3u8",
     "result": "dead",
     "why": "http 404",
+    "attempts": 1
+   },
+   {
+    "name": "Sat/Sun 18:00-22:00 KST)\" tvg-logo=\"https://i.imgur.com/HvFpGeH.png\" tvg-id=\"SportsTelevision.kp\" tvg-chno=\"4\" tvg-country=\"KP\" group-title=\"North Korea\",Sports Television (not 24/7, Sat/Sun 18:00-22:00 KST)",
+    "group": "North Korea",
+    "url": "https://live.koryocdn.org/sports/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -9751,7 +10063,7 @@
     "group": "Portugal",
     "url": "https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8?DVR=",
     "result": "dead",
-    "why": "not media",
+    "why": "variant not a playlist",
     "attempts": 1
    },
    {
@@ -9774,8 +10086,8 @@
     "name": "RTP Açores",
     "group": "Portugal",
     "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpacoresHD.smil/playlist.m3u8",
-    "result": "dead",
-    "why": "not media",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -9799,15 +10111,15 @@
     "group": "Portugal",
     "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpmem.smil/playlist.m3u8",
     "result": "dead",
-    "why": "variant not a playlist",
+    "why": "http 204",
     "attempts": 1
    },
    {
     "name": "RTP Mundo",
     "group": "Portugal",
     "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpi.smil/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -9838,8 +10150,8 @@
     "name": "RTP África",
     "group": "Portugal",
     "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/playlist.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "variant not a playlist",
     "attempts": 1
    },
    {
@@ -9998,6 +10310,14 @@
     "name": "Telestar1",
     "group": "Romania",
     "url": "https://dvb.tennet.ro/mobile_tv/telestar.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Antena 3 CNN",
+    "group": "Romania",
+    "url": "https://live3vox.antenaplay.ro/a3free/a3free.m3u8",
     "result": "ok",
     "format": "hls-ts",
     "attempts": 1
@@ -10270,8 +10590,8 @@
     "name": "Астрахан 24",
     "group": "Russia",
     "url": "https://streaming.astrakhan.ru/astrakhan24/playlist.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -10430,6 +10750,14 @@
     "name": "Вести ФМ",
     "group": "Russia",
     "url": "https://stream.smotrim.ru/hls/vesti_fm/playlist.m3u8?entity=channel&id=199&sign=7a04ce47ac48dd9b7ee0a99025656417",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Министерство Идей",
+    "group": "Russia",
+    "url": "https://live-minidey.cdnvideo.ru/minidey-srt/minidey/playlist.m3u8",
     "result": "ok",
     "format": "hls-ts",
     "attempts": 1
@@ -10606,9 +10934,9 @@
     "name": "Rotana Classic",
     "group": "Saudi Arabia",
     "url": "https://bcovlive-a.akamaihd.net/0debf5648e584e5fb795c3611c5c0252/eu-central-1/6057955906001/playlist.m3u8",
-    "result": "flaky",
-    "why": "http 503",
-    "attempts": 3
+    "result": "dead",
+    "why": "http 400",
+    "attempts": 1
    },
    {
     "name": "Rotana Ciip",
@@ -10691,51 +11019,11 @@
     "attempts": 1
    },
    {
-    "name": "Doma",
-    "group": "Slovakia",
-    "url": "https://sktv.mxnticek.eu/new/stream.php?ch=Doma",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
-   },
-   {
-    "name": "Dajto",
-    "group": "Slovakia",
-    "url": "https://sktv.mxnticek.eu/new/stream.php?ch=Dajto",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
-   },
-   {
-    "name": "Krimi",
-    "group": "Slovakia",
-    "url": "https://sktv.mxnticek.eu/new/stream.php?ch=Krimi",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
-   },
-   {
     "name": "Klasik",
     "group": "Slovakia",
     "url": "https://cdnsk003.panaccess.com/local/Markiza_Klasik/index.m3u8",
     "result": "ok",
     "format": "hls-ts",
-    "attempts": 1
-   },
-   {
-    "name": "Markíza TN Live",
-    "group": "Slovakia",
-    "url": "https://sktv.mxnticek.eu/new/stream.php?ch=Mark%C3%ADza%20TN%20Live",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
-   },
-   {
-    "name": "Jojko",
-    "group": "Slovakia",
-    "url": "https://sktv.mxnticek.eu/new/stream.php?ch=Jojko",
-    "result": "dead",
-    "why": "http 404",
     "attempts": 1
    },
    {
@@ -10870,8 +11158,8 @@
     "name": "La 2",
     "group": "Spain",
     "url": "https://rtvelivestream.rtve.es/rtvesec/la2/la2_main_dvr.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "blocked",
+    "why": "http 403",
     "attempts": 1
    },
    {
@@ -11035,14 +11323,6 @@
     "attempts": 1
    },
    {
-    "name": "Nova Ⓢ",
-    "group": "Spain",
-    "url": "http://40.160.24.55/Nova/index.m3u8",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
-   },
-   {
     "name": "Mega Ⓢ",
     "group": "Spain",
     "url": "http://a3live-lh.akamaihd.net/i/mghds/geomega_1@328914/master.m3u8",
@@ -11088,14 +11368,6 @@
     "url": "https://d4oe4cnrgi9c9.cloudfront.net/master.m3u8",
     "result": "ok",
     "format": "hls-ts",
-    "attempts": 1
-   },
-   {
-    "name": "La 7 CYLTV",
-    "group": "Spain",
-    "url": "http://nws.nice264.com/ilive/cyl/cyl_cyltvlivem_MB_348/playlist.m3u8",
-    "result": "dead",
-    "why": "http 404",
     "attempts": 1
    },
    {
@@ -11195,20 +11467,12 @@
     "attempts": 1
    },
    {
-    "name": "Canal TE24",
-    "group": "Spain",
-    "url": "https://ingest1-video.streaming-pro.com/esportsteABR/etestream/playlist.m3u8",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
-   },
-   {
     "name": "À Punt TV",
     "group": "Spain",
     "url": "https://bcovlive-a.akamaihd.net/8499d938ef904e39b58a4adec2ddeada/eu-west-1/6057955885001/playlist_dvr.m3u8",
-    "result": "flaky",
-    "why": "http 503",
-    "attempts": 3
+    "result": "dead",
+    "why": "http 400",
+    "attempts": 1
    },
    {
     "name": "7 Región de Murcia Ⓢ",
@@ -11246,16 +11510,16 @@
     "name": "La 2 (Catalunya)",
     "group": "Spain",
     "url": "https://rtvelivestream.rtve.es/rtvesec/cat/la2_cat_main_dvr.m3u8",
-    "result": "blocked",
-    "why": "http 403",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
     "name": "La 2 (Canarias)",
     "group": "Spain",
     "url": "https://ztnr.rtve.es/ztnr/5468585.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "blocked",
+    "why": "http 403",
     "attempts": 1
    },
    {
@@ -11486,8 +11750,8 @@
     "name": "TRT 1",
     "group": "Turkey",
     "url": "https://tv-trt1.medya.trt.com.tr/master.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "variant not a playlist",
     "attempts": 1
    },
    {
@@ -11502,8 +11766,8 @@
     "name": "TRT Haber",
     "group": "Turkey",
     "url": "https://tv-trthaber.medya.trt.com.tr/master.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -11526,16 +11790,16 @@
     "name": "TRT Çocuk",
     "group": "Turkey",
     "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
-    "result": "dead",
-    "why": "variant not a playlist",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
     "name": "TRT Müzik",
     "group": "Turkey",
     "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
-    "result": "dead",
-    "why": "not media",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -11558,32 +11822,32 @@
     "name": "TRT Kurdî",
     "group": "Turkey",
     "url": "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8",
-    "result": "dead",
-    "why": "not media",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
     "name": "TRT Arabi",
     "group": "Turkey",
     "url": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8",
-    "result": "dead",
-    "why": "not media",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
     "name": "TRT World",
     "group": "Turkey",
     "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
     "name": "TRT Türk",
     "group": "Turkey",
     "url": "https://tv-trtturk.medya.trt.com.tr/master.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -11598,8 +11862,8 @@
     "name": "TRT EBA Ortaokul",
     "group": "Turkey",
     "url": "https://tv-e-okul01.medya.trt.com.tr/master.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "variant not a playlist",
     "attempts": 1
    },
    {
@@ -11607,7 +11871,7 @@
     "group": "Turkey",
     "url": "https://tv-e-okul02.medya.trt.com.tr/master.m3u8",
     "result": "dead",
-    "why": "http 404",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -12056,7 +12320,7 @@
     "url": "https://lsn.lv/bbcradio.m3u8?station=bbc_radio_five_live&bitrate=320000",
     "result": "ok",
     "format": "hls-ts",
-    "attempts": 2
+    "attempts": 1
    },
    {
     "name": "BBC Radio 6 Music",
@@ -12096,7 +12360,7 @@
     "url": "https://lsn.lv/bbcradio.m3u8?station=bbc_asian_network&bitrate=320000",
     "result": "ok",
     "format": "hls-ts",
-    "attempts": 1
+    "attempts": 2
    },
    {
     "name": "BBC World Service",
@@ -12118,8 +12382,8 @@
     "name": "1+1 Ukraina Ⓢ",
     "group": "Ukraine",
     "url": "http://stream.mcquack.net/219/index.m3u8",
-    "result": "dead",
-    "why": "variant not a playlist",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -12158,8 +12422,8 @@
     "name": "Inter",
     "group": "Ukraine",
     "url": "http://stream.mcquack.net/174/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "variant not a playlist",
     "attempts": 1
    },
    {
@@ -12182,16 +12446,16 @@
     "name": "TET Ⓢ",
     "group": "Ukraine",
     "url": "http://stream.mcquack.net/338/index.m3u8",
-    "result": "dead",
-    "why": "not media",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
     "name": "2+2 Ⓢ",
     "group": "Ukraine",
     "url": "http://stream.mcquack.net/173/index.m3u8",
-    "result": "dead",
-    "why": "variant not a playlist",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -12230,16 +12494,16 @@
     "name": "ПлюсПлюс Ⓢ",
     "group": "Ukraine",
     "url": "http://stream.mcquack.net/339/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
     "name": "K1",
     "group": "Ukraine",
     "url": "http://stream.mcquack.net/270/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -12254,8 +12518,8 @@
     "name": "Enter-Film",
     "group": "Ukraine",
     "url": "http://stream.mcquack.net/322/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "not media",
     "attempts": 1
    },
    {
@@ -12278,9 +12542,9 @@
     "name": "Суспільне Київ",
     "group": "Ukraine",
     "url": "https://live-nstu.cdn-03.cosmonova.net.ua/mobile-app/main/nstu-kyiv/master.m3u8",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
+    "result": "flaky",
+    "why": "curl 28",
+    "attempts": 3
    },
    {
     "name": "Суспільне Дніпро",
@@ -12526,8 +12790,8 @@
     "name": "MBC 4",
     "group": "United Arab Emirates",
     "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8",
-    "result": "ok",
-    "format": "hls-ts",
+    "result": "dead",
+    "why": "variant not a playlist",
     "attempts": 1
    },
    {
@@ -12558,8 +12822,8 @@
     "name": "MBC Drama",
     "group": "United Arab Emirates",
     "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8",
-    "result": "dead",
-    "why": "variant not a playlist",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -12790,9 +13054,9 @@
     "name": "Stadium",
     "group": "USA",
     "url": "https://bcovlive-a.akamaihd.net/e64d564b9275484f85981d8c146fb915/us-east-1/5994000126001/profile_1/976f34cf5a614518b7b539cbf9812080/chunklist_ssaiV.m3u8",
-    "result": "flaky",
-    "why": "http 503",
-    "attempts": 3
+    "result": "dead",
+    "why": "http 400",
+    "attempts": 1
    },
    {
     "name": "Biz TV",
@@ -12816,14 +13080,6 @@
     "url": "https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/Revn/index.m3u8",
     "result": "ok",
     "format": "hls-ts",
-    "attempts": 1
-   },
-   {
-    "name": "CNN",
-    "group": "USA",
-    "url": "https://turnerlive.warnermediacdn.com/hls/live/586495/cnngo/cnn_slate/VIDEO_0_3564000.m3u8",
-    "result": "ok",
-    "format": "hls-aes",
     "attempts": 1
    },
    {
@@ -12864,14 +13120,6 @@
     "url": "https://reuters-reutersnow-1-eu.rakuten.wurl.tv/playlist.m3u8",
     "result": "dead",
     "why": "curl 6",
-    "attempts": 1
-   },
-   {
-    "name": "NASA TV Public",
-    "group": "USA",
-    "url": "https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master_2000.m3u8",
-    "result": "dead",
-    "why": "http 404",
     "attempts": 1
    },
    {
@@ -12987,6 +13235,22 @@
     "attempts": 1
    },
    {
+    "name": "Botflix TV",
+    "group": "USA",
+    "url": "https://hls.botflix.tv/tv/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
+    "name": "Botflix Radioo",
+    "group": "USA",
+    "url": "https://hls.botflix.tv/radioo/index.m3u8",
+    "result": "ok",
+    "format": "hls-ts",
+    "attempts": 1
+   },
+   {
     "name": "Venevisión",
     "group": "Venezuela",
     "url": "http://177.234.249.178:8888/VENEVISION/index.m3u8",
@@ -13038,8 +13302,8 @@
     "name": "inter TV",
     "group": "Venezuela",
     "url": "https://streamtv.intervenhosting.net:3439/hybrid/play.m3u8",
-    "result": "dead",
-    "why": "http 404",
+    "result": "ok",
+    "format": "hls-ts",
     "attempts": 1
    },
    {
@@ -13302,9 +13566,9 @@
     "name": "i24 News",
     "group": "News",
     "url": "https://bcovlive-a.akamaihd.net/6e3dd61ac4c34d6f8fb9698b565b9f50/eu-central-1/5377161796001/playlist-all_dvr.m3u8",
-    "result": "flaky",
-    "why": "http 503",
-    "attempts": 3
+    "result": "dead",
+    "why": "http 400",
+    "attempts": 1
    },
    {
     "name": "Scripps News",
@@ -13344,22 +13608,6 @@
     "url": "https://rt-glb.rttv.com/live/rtnews/playlist.m3u8",
     "result": "ok",
     "format": "hls-ts",
-    "attempts": 1
-   },
-   {
-    "name": "CNN",
-    "group": "News",
-    "url": "https://raw.githubusercontent.com/Alstruit/adaptive-streams/alstruit-10_23_us/streams/us/CNNUSA.us.m3u8",
-    "result": "dead",
-    "why": "http 404",
-    "attempts": 1
-   },
-   {
-    "name": "CNN International",
-    "group": "News",
-    "url": "https://turnerlive.warnermediacdn.com/hls/live/586495/cnngo/cnn_slate/VIDEO_0_3564000.m3u8",
-    "result": "ok",
-    "format": "hls-aes",
     "attempts": 1
    },
    {

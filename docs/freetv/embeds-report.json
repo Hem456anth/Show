@@ -376,25 +376,9 @@
   "result": "skipped: no YT_API_KEY"
  },
  {
-  "name": "Radio 1",
-  "group": "Hungary",
-  "source_url": "https://www.youtube.com/@radio1hungary/live",
-  "kind": "youtube",
-  "embed_url": null,
-  "result": "skipped: no YT_API_KEY"
- },
- {
   "name": "DikhTv",
   "group": "Hungary",
   "source_url": "https://www.youtube.com/c/DikhTvGipsyTv/live",
-  "kind": "youtube",
-  "embed_url": null,
-  "result": "skipped: no YT_API_KEY"
- },
- {
-  "name": "Euronews Hungarian",
-  "group": "Hungary",
-  "source_url": "https://www.youtube.com/channel/UC4Ct8gIf9f0n4mdyGsFiZRA/live",
   "kind": "youtube",
   "embed_url": null,
   "result": "skipped: no YT_API_KEY"
