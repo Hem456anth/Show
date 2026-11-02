@@ -360,25 +360,9 @@
   "result": "skipped: no YT_API_KEY"
  },
  {
-  "name": "M1 Hiradó",
-  "group": "Hungary",
-  "source_url": "https://www.youtube.com/@M1-Hirado/live",
-  "kind": "youtube",
-  "embed_url": null,
-  "result": "skipped: no YT_API_KEY"
- },
- {
   "name": "ErdélyTV",
   "group": "Hungary",
   "source_url": "https://www.youtube.com/channel/UCS5t4xWMT6lIZ9tcPROUd5A/live",
-  "kind": "youtube",
-  "embed_url": null,
-  "result": "skipped: no YT_API_KEY"
- },
- {
-  "name": "DikhTv",
-  "group": "Hungary",
-  "source_url": "https://www.youtube.com/c/DikhTvGipsyTv/live",
   "kind": "youtube",
   "embed_url": null,
   "result": "skipped: no YT_API_KEY"
