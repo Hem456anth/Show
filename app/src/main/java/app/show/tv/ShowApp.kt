@@ -7,6 +7,7 @@ import app.show.tv.data.LibraryStore
 import app.show.tv.data.EpgRepository
 import app.show.tv.data.GuideConfig
 import app.show.tv.data.GuideStore
+import app.show.tv.data.ParentalStore
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import app.show.tv.data.PlaylistRepository
@@ -99,7 +100,7 @@ class AppGraph(
     fun refreshGuideIfStale() { if (epg.isStale()) guideScope.launch { epg.refresh() } }
 
     /** Hidden channels + parental PIN lock (2.0.0). */
-    val parentalStore = app.show.tv.data.ParentalStore(app.getSharedPreferences("parental", Context.MODE_PRIVATE))
+    val parentalStore = ParentalStore(app.getSharedPreferences("parental", Context.MODE_PRIVATE))
 
     val libraryStore = LibraryStore(app.getSharedPreferences("library", Context.MODE_PRIVATE))
     val streamEngine = StreamEngine(app, mediaClient)
