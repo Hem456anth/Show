@@ -51,3 +51,8 @@ and JADX (Apache 2.0). No VLC code, binaries, icons, strings or trademarks are i
 ## Design inspiration
 The layout follows common streaming-app patterns (hero banner, carousels, bottom navigation).
 No third-party branding, logos, typefaces, colour schemes or artwork are used.
+
+## TV guide (2.0.0)
+* **epgshare01.online** ("free EPG for legal use"): country XMLTV guides, downloaded at run time and cached on the device for
+  12 hours. Programme titles and descriptions belong to the broadcasters and are shown only as a TV guide. Show bundles none
+  of this data. Viewers can also point Show at their own XMLTV address.

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0 (2026-11-03)
+Competitor-led upgrade. Research: `docs/research/COMPETITORS_2.0.md`; audit, fixes and roadmap: `docs/AUDIT_2.0.md`.
+- **TV guide**: what's on now and next on channel cards, a schedule in channel details and a now/next line in the live player.
+  Country guides from epgshare01 (up to four; defaults to your device's country) or your own https XMLTV address. Cached for
+  12 hours, with a status line in Settings so a guide never fails silently.
+- **Hide channels** from a channel's details page; they leave every row, search and My List. "Show all hidden" in Settings.
+- **Parental PIN**: locks Settings and hides the categories you choose. Stored only as a salted hash; five wrong tries wait 30 s.
+- **Backup & restore** My List, history, hidden channels, guide and settings to a file. Keys, tokens and the PIN are never included.
+- Fix: a Trakt request could crash if you signed out while a token refresh was running.
+
 ## 1.9.0 (2026-10-20): Steadier Movies playback
 Version code 14. Research and verdicts: `docs/RESEARCH_1.9.md`. Live TV is unchanged.
 * **Network retries:** a dropped connection, timeout or server error (5xx/429) retries the same video after 1 s, 2 s and 4 s before switching to another quality.
