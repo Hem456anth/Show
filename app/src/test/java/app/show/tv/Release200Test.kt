@@ -188,7 +188,7 @@ class Release200Test {
 class Release200ViewModelTest {
     private val ctx: Context = ApplicationProvider.getApplicationContext()
 
-    @Test fun `hiding a channel removes it from the catalog and My List`() = runBlocking {
+    @Test fun `hiding a channel removes it from the catalog and My List`(): Unit = runBlocking<Unit> {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         try {
             val dir = File(ctx.filesDir, "vm200-${System.nanoTime()}").apply { mkdirs() }
