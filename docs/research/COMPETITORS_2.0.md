@@ -48,15 +48,15 @@ _Researched 3 Nov 2026 (IST). Sources were opened with web_fetch unless marked �
 
 ### 2a. IPTV players (vs Show's Live TV tab)
 
-| Feature | **Show** (today) | TiviMate | IPTV Smarters | OTT Navigator | Televizo | Kodi + IPTV Simple | VLC |
+| Feature | **Show** (1.9 → 2.0) | TiviMate | IPTV Smarters | OTT Navigator | Televizo | Kodi + IPTV Simple | VLC |
 |---|---|---|---|---|---|---|---|
-| EPG / guide | ❌ (none yet) | ◐ (grid guide per every review; homepage lists "search… shows") | ✅ | ✅ | ✅ | ✅ (XMLTV, gz/xz) | ❌ |
-| Multiple EPG sources | ❌ | ◐ | ? | 💲 | ✅ (users add XMLTV URLs; review) | ✅ (multiple M3U/XML pairs, Kodi 20+) | — |
+| EPG / guide | ❌ → ✅ now/next (2.0) | ◐ (grid guide per every review; homepage lists "search… shows") | ✅ | ✅ | ✅ | ✅ (XMLTV, gz/xz) | ❌ |
+| Multiple EPG sources | ❌ → ✅ up to 4 countries + own XMLTV (2.0) | ◐ | ? | 💲 | ✅ (users add XMLTV URLs; review) | ✅ (multiple M3U/XML pairs, Kodi 20+) | — |
 | Catch-up / archive | ❌ | ✅ (💲 ◐) | ✅ | ✅ (free) | ✅ | ✅ (many catch-up modes) | ❌ |
 | Timeshift (pause/rewind live) | ? | ❌ per users ("timeshift… the one glaring feature missing") | ? | ? | ? | ✅ (ffmpegdirect) | ? |
 | Recording / DVR | ❌ | ✅ (💲 ◐) | ? | 💲 | ? | ? (not in addon docs) | ❌ (VLC Android "only does media playback") |
 | Multiview | ❌ | ✅ (💲 ◐) | ✅ ("Multi-Screen / Multi-View") | 💲 ("Studio mode") | ◐ | ? | ❌ |
-| Parental PIN / lock | ❌ | ✅ (💲 ◐) | ✅ | 💲 (settings lock, per-channel codes) | 💲 (official) | ? | ? |
+| Parental PIN / lock | ❌ → ✅ (2.0) | ✅ (💲 ◐) | ✅ | 💲 (settings lock, per-channel codes) | 💲 (official) | ? | ? |
 | Profiles | ❌ | ? | ✅ ("Multiple Users / Profiles") | 💲 | ? | ? | ? |
 | Cast (Chromecast) | ❌ | ? | ◐ | 💲 ("Play on TV": Chromecast/DLNA) | ✅ (dev: "support is limited") | ? | ◐ (docs) |
 | Downloads (offline) | — | — | ? | — | — | — | — (local files) |
@@ -64,16 +64,16 @@ _Researched 3 Nov 2026 (IST). Sources were opened with web_fetch unless marked �
 | Audio track picker | ✅ | ? | ✅ | ? | ✅ | ✅ (Kodi) | ✅ |
 | Resume / continue watching | ✅ (VOD) | ? | ✅ | 💲 (media library) | ? | ? | ◐ |
 | Skip intro | ✅ (Jellyfin) | — | ? | — | — | — | — |
-| External player | ? | ◐ (users switch to VLC inside TiviMate) | ✅ | ? | ? | — | — |
-| Search | ? (country/language filter) | ✅ | ✅ (global) | ✅ (title, actor, description ◐) | ✅ ("Full search") | ✅ (Kodi) | ✅ (library) |
+| External player | ✅ "Open in another app" hand-off (verified in code) | ◐ (users switch to VLC inside TiviMate) | ✅ | ? | ? | — | — |
+| Search | ✅ (Search tab, category filter; verified in code) | ✅ | ✅ (global) | ✅ (title, actor, description ◐) | ✅ ("Full search") | ✅ (Kodi) | ✅ (library) |
 | Favourites | ✅ | ✅ | ✅ | ✅ (live) / 💲 (media library) | ✅ | ✅ (Kodi) | ◐ |
-| Hide / rename / reorder channels | ? | 💲 ◐ | ? | 💲 | ❌ (user: "want the ability to hide channels… not there yet") | ✅ (custom groups file) | — |
-| Backup / restore | ? | 💲 ◐ | ? | ◐ (FAQ mentions backup/restore) | 💲 | ? | — |
+| Hide / rename / reorder channels | ❌ → ✅ hide (2.0); no rename/reorder | 💲 ◐ | ? | 💲 | ❌ (user: "want the ability to hide channels… not there yet") | ✅ (custom groups file) | — |
+| Backup / restore | ❌ → ✅ file export/import (2.0) | 💲 ◐ | ? | ◐ (FAQ mentions backup/restore) | 💲 | ? | — |
 | Sleep timer | ✅ | ? | ? | 💲 (media library player) | ? | ? | ? |
 | PiP | ✅ | ? | ✅ | 💲 | ? | — | ✅ |
 | Auto frame-rate | ? | 💲 ◐ (5.2.0 notes, user-reported) | ? | 💲 | ? | ? (Kodi has it, not verified here) | ? |
 | Android TV support | ✅ | ✅ (TV-only) | ✅ ◐ | ✅ | ✅ | ✅ | ✅ |
-| Ads | none? (verify in repo) | ? (sources conflict) | ? | free tier: ads in UI ◐ | free tier ✅ ads; Premium removes them | none | none (official) |
+| Ads | none (verified in code: no ads or analytics) | ? (sources conflict) | ? | free tier: ads in UI ◐ | free tier ✅ ads; Premium removes them | none | none (official) |
 | Price | Free / OSS | Free + Premium (~$9.99/yr, ~$33.99 lifetime ◐) | ? | Free + Premium (device slots) | Free + one-time Premium (~€10 ◐) | Free | Free |
 
 ### 2b. Media-server clients, FAST services and Stremio (vs Show's Movies & Series tab)
