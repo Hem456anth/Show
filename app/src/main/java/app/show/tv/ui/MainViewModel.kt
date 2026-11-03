@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -61,7 +62,10 @@ class MainViewModel(
     /** The verified extra source (Free-TV) and its allowlist; null = off (tests, custom builds). */
     private val extraRepository: (() -> PlaylistRepository)? = null,
     private val allowlist: () -> ExtraSources.Allowlist = { ExtraSources.Allowlist.EMPTY },
+    /** Hidden channels and the parental category lock (2.0.0); null = off. */
+    private val parental: app.show.tv.data.ParentalStore? = null,
 ) : ViewModel() {
+    private val hidden: app.show.tv.data.ParentalState get() = parental?.state?.value ?: app.show.tv.data.ParentalState()
 
     private val extraRepo by lazy { extraRepository?.invoke() }
 
@@ -88,11 +92,11 @@ class MainViewModel(
     private val _searchCategory = MutableStateFlow<String?>(null)
 
     val favorites: StateFlow<List<Channel>> = combine(_state, library.favorites) { _, ids ->
-        ids.mapNotNull(::resolveSaved).distinctBy { it.id }
+        ids.mapNotNull(::resolveSaved).distinctBy { it.id }.filterNot(hidden::hides)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val history: StateFlow<List<Channel>> = combine(_state, library.history) { _, entries ->
-        entries.mapNotNull { resolveSaved(it.channelId) }.distinctBy { it.id }
+        entries.mapNotNull { resolveSaved(it.channelId) }.distinctBy { it.id }.filterNot(hidden::hides)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val favoriteIds: StateFlow<Set<String>> = library.favorites.map { it.toSet() }
@@ -108,6 +112,11 @@ class MainViewModel(
 
     init {
         load()
+        parental?.let { p ->
+            viewModelScope.launch {
+                p.state.drop(1).collect { if (raw.isNotEmpty()) publish(raw, rawAt, rawNotice, _state.value.loading) }
+            }
+        }
         settingsStore?.let { store ->
             viewModelScope.launch {
                 var last = store.settings.value
@@ -204,10 +213,11 @@ class MainViewModel(
     private suspend fun publish(channels: List<Channel>, at: Long, notice: String?, stillLoading: Boolean) {
         raw = channels; rawAt = at; rawNotice = notice
         val hideGeo = settings.value.hideGeoBlocked
+        val gate = hidden
         val built = withContext(compute) {
             rawById = channels.associateBy { it.id }
             rawByIdentity = HashMap<String, Channel>(channels.size * 2).also { m -> channels.forEach { m.putIfAbsent(it.identity, it) } }
-            val catalog = ChannelCatalog(if (hideGeo) channels.filterNot { it.isGeoBlocked } else channels)
+            val catalog = ChannelCatalog(channels.filterNot { (hideGeo && it.isGeoBlocked) || gate.hides(it) })
             val rows = catalog.rows(settings.value.grouping).map { HomeRow(it.first, it.second) }
             // Keep the hero on the same channels across the enrichment passes (cache, network, indexes,
             // Free-TV). 1.5.2 re-picked them on every pass, so the top shelf jumped 2-3 times after launch.
@@ -267,10 +277,11 @@ class MainViewModel(
         private val indexes: ((PlaylistSource) -> PlaylistRepository)? = repo::forSource,
         private val extra: (() -> PlaylistRepository)? = null,
         private val allowlist: () -> ExtraSources.Allowlist = { ExtraSources.Allowlist.EMPTY },
+        private val parental: app.show.tv.data.ParentalStore? = null,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T =
-            MainViewModel(repo, lib, settingsStore = settings, indexRepository = indexes, extraRepository = extra, allowlist = allowlist) as T
+            MainViewModel(repo, lib, settingsStore = settings, indexRepository = indexes, extraRepository = extra, allowlist = allowlist, parental = parental) as T
     }
 
     companion object {

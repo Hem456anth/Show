@@ -4,6 +4,11 @@ import app.show.tv.data.AllowlistStore
 import android.app.Application
 import android.content.Context
 import app.show.tv.data.LibraryStore
+import app.show.tv.data.EpgRepository
+import app.show.tv.data.GuideConfig
+import app.show.tv.data.GuideStore
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import app.show.tv.data.PlaylistRepository
 import app.show.tv.data.SettingsStore
 import app.show.tv.player.StreamEngine
@@ -79,6 +84,22 @@ class AppGraph(
         bundled = { runCatching { app.assets.open("verified_extra.json").bufferedReader().use { it.readText() } }.getOrNull() },
     )
     val extraAllowlist: ExtraSources.Allowlist get() = allowlistStore.current()
+
+    /** TV guide (2.0.0): XMLTV now/next. Off when a test pins the playlist, so tests never hit the network. */
+    val guideStore = GuideStore(app.getSharedPreferences("guide", Context.MODE_PRIVATE))
+    val epg = EpgRepository(httpClient, File(app.filesDir, "epg"), { if (enrichFromIndexes) guideStore.config.value else GuideConfig() })
+    private val guideScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
+    init {
+        if (enrichFromIndexes) guideScope.launch {
+            // First pass reads the cached files; a changed setting downloads only the new guide.
+            guideStore.config.collectLatest { kotlinx.coroutines.delay(300); epg.refresh() }
+        }
+    }
+    /** On resume: re-download guides older than 12 h (TV boxes stay "open" for days). */
+    fun refreshGuideIfStale() { if (epg.isStale()) guideScope.launch { epg.refresh() } }
+
+    /** Hidden channels + parental PIN lock (2.0.0). */
+    val parentalStore = app.show.tv.data.ParentalStore(app.getSharedPreferences("parental", Context.MODE_PRIVATE))
 
     val libraryStore = LibraryStore(app.getSharedPreferences("library", Context.MODE_PRIVATE))
     val streamEngine = StreamEngine(app, mediaClient)

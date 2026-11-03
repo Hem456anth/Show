@@ -161,7 +161,7 @@ class TraktClient(
         if (t.needsRefresh(clock()) && refresh()) t = tokens() ?: t
         return try { block(headers(t.access)) } catch (e: VodHttp.HttpError) {
             if (e.code != 401 || !refresh()) throw e
-            block(headers(tokens()!!.access))
+            block(headers(tokens()?.access ?: throw e))
         }
     }
 

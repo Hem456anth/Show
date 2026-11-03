@@ -59,6 +59,16 @@ import coil.request.ImageRequest
 /** Ids of channels whose link failed recently; cards dim and badge them. */
 val LocalUnavailableIds = compositionLocalOf { emptySet<String>() }
 
+/** The TV guide and "now", ticked once a minute by the root (2.0.0). */
+data class GuideSnapshot(val index: app.show.tv.data.EpgIndex = app.show.tv.data.EpgIndex.EMPTY, val now: Long = 0L) {
+    fun nowNext(ch: Channel): app.show.tv.data.NowNext = index.nowNext(ch.tvgId, now)
+}
+val LocalGuide = compositionLocalOf { GuideSnapshot() }
+
+private val clockFormat = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT)
+/** Local wall-clock time for a guide entry, e.g. "9:30 PM". */
+fun guideTime(ms: Long): String = clockFormat.format(java.util.Date(ms))
+
 /**
  * Logo over a seeded gradient; falls back to a monogram when artwork is missing or broken.
  *
@@ -161,8 +171,9 @@ fun ChannelCard(
         }
         Spacer(Modifier.height(8.dp))
         Text(channel.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        val onNow = LocalGuide.current.nowNext(channel).now
         Text(
-            channel.subtitle(),
+            onNow?.let { "Now · ${it.title}" } ?: channel.subtitle(),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1, overflow = TextOverflow.Ellipsis,

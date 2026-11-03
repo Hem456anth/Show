@@ -57,6 +57,12 @@ fun SettingsSheet(
     onEmbeds: (Boolean) -> Unit = {},
     onClearHistory: () -> Unit,
     onSource: (PlaylistSource) -> Unit = {},
+    guide: app.show.tv.data.GuideConfig = app.show.tv.data.GuideConfig(),
+    guideStatus: String? = null,
+    onToggleGuideCountry: (String) -> Unit = {},
+    onGuideUrl: (String) -> String? = { null },
+    /** 2.0.0 extra sections (hidden channels / parental lock, backup) supplied by the root. */
+    extra: @Composable () -> Unit = {},
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -115,6 +121,10 @@ fun SettingsSheet(
             )
 
             HorizontalDivider(Modifier.padding(vertical = 18.dp), color = Color.White.copy(alpha = 0.08f))
+            GuideSettings(guide, guideStatus, onToggleGuideCountry, onGuideUrl)
+            extra()
+
+            HorizontalDivider(Modifier.padding(vertical = 18.dp), color = Color.White.copy(alpha = 0.08f))
             Text("Privacy", style = MaterialTheme.typography.titleMedium)
             Text("Show has no accounts, ads or analytics. Your list and history stay on this device.",
                 style = MaterialTheme.typography.bodySmall, color = ShowColors.Mist)
@@ -161,5 +171,53 @@ private fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChang
             checked = checked, onCheckedChange = onChange, modifier = Modifier.testTag(tag),
             colors = SwitchDefaults.colors(checkedTrackColor = ShowColors.Accent, checkedThumbColor = Color.Black),
         )
+    }
+}
+
+
+/** TV guide (2.0.0): country guides from epgshare01.online (up to four) and an optional XMLTV address. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun GuideSettings(guide: app.show.tv.data.GuideConfig, status: String?, onToggle: (String) -> Unit, onUrl: (String) -> String?) {
+    val all = app.show.tv.data.GuideStore.COUNTRIES
+    var expanded by remember { mutableStateOf(false) }
+    Column(Modifier.testTag("guide_section")) {
+        Text("TV guide", style = MaterialTheme.typography.titleMedium)
+        Text("Shows what's on now and next for channels a guide covers. Guide data from epgshare01.online, refreshed every 12 hours.",
+            style = MaterialTheme.typography.bodySmall, color = ShowColors.Mist)
+        status?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Color.White, modifier = Modifier.padding(top = 6.dp).testTag("guide_status")) }
+        val shown = if (expanded) all else guide.countries.ifEmpty { listOf("in", "us", "gb") }
+        androidx.compose.foundation.layout.FlowRow(
+            Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            shown.forEach { code ->
+                val on = code in guide.countries
+                val label = app.show.tv.data.GuideStore.countryName(code)
+                val mod = Modifier.testTag("guide_$code")
+                if (on) ShowPrimaryButton(onClick = { onToggle(code) }, modifier = mod) { Text(label) }
+                else ShowSecondaryButton(onClick = { onToggle(code) }, modifier = mod) { Text(label) }
+            }
+        }
+        androidx.compose.material3.TextButton(onClick = { expanded = !expanded }, modifier = Modifier.testTag("guide_more")) {
+            Text(if (expanded) "Show fewer countries" else "More countries", color = Color.White)
+        }
+        if (guide.countries.size >= app.show.tv.data.GuideStore.MAX_COUNTRIES)
+            Text("Up to ${app.show.tv.data.GuideStore.MAX_COUNTRIES} countries. Turn one off to add another.", style = MaterialTheme.typography.bodySmall, color = ShowColors.Mist)
+        var url by remember(guide.customUrl) { mutableStateOf(guide.customUrl.orEmpty()) }
+        var error by remember { mutableStateOf<String?>(null) }
+        OutlinedTextField(
+            value = url, onValueChange = { url = it; error = null },
+            placeholder = { Text("https://example.com/guide.xml.gz") },
+            label = { Text("Your own XMLTV guide (optional)") },
+            singleLine = true, isError = error != null,
+            supportingText = { error?.let { Text(it) } ?: Text("HTTPS only. Matched to channels by tvg-id.") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("guide_url"),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            ShowPrimaryButton(onClick = { error = onUrl(url) }, modifier = Modifier.testTag("guide_save")) { Text("Save guide") }
+            if (guide.customUrl != null) ShowSecondaryButton(onClick = { url = ""; onUrl("") }) { Text("Remove") }
+        }
     }
 }

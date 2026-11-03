@@ -99,7 +99,7 @@ class MainActivity : ComponentActivity() {
 fun ShowRoot() {
     val context = LocalContext.current
     val graph = context.appGraph
-    val vm: MainViewModel = viewModel(factory = MainViewModel.Factory(graph.playlistRepository, graph.libraryStore, graph.settings, graph.indexRepository, graph.extraRepository, { graph.extraAllowlist }))
+    val vm: MainViewModel = viewModel(factory = MainViewModel.Factory(graph.playlistRepository, graph.libraryStore, graph.settings, graph.indexRepository, graph.extraRepository, { graph.extraAllowlist }, graph.parentalStore))
     val state by vm.state.collectAsStateWithLifecycle()
     val favorites by vm.favorites.collectAsStateWithLifecycle()
     val history by vm.history.collectAsStateWithLifecycle()
@@ -111,7 +111,33 @@ fun ShowRoot() {
     val unavailable by vm.unavailableIds.collectAsStateWithLifecycle()
     var showSettings by remember { mutableStateOf(false) }
     // Back in the foreground after hours (TV boxes stay "open" for days): links may have rotated.
-    androidx.lifecycle.compose.LifecycleResumeEffect(vm) { vm.refreshIfStale(); onPauseOrDispose { } }
+    androidx.lifecycle.compose.LifecycleResumeEffect(vm) { vm.refreshIfStale(); graph.refreshGuideIfStale(); onPauseOrDispose { } }
+    // TV guide (2.0.0): the index plus a minute tick so "Now" rolls over without a reload.
+    val guideIndex by graph.epg.index.collectAsStateWithLifecycle()
+    val guideConfig by graph.guideStore.config.collectAsStateWithLifecycle()
+    val guideStatus by graph.epg.status.collectAsStateWithLifecycle()
+    val parental by graph.parentalStore.state.collectAsStateWithLifecycle()
+    // Backup (2.0.0): a JSON file the viewer keeps; restore restarts the app so every store re-reads it.
+    var backupMsg by remember { mutableStateOf<String?>(null) }
+    val exportLauncher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) backupMsg = runCatching {
+            context.contentResolver.openOutputStream(uri)?.use { it.write(app.show.tv.data.Backup.export(app.show.tv.data.Backup.prefsOpener(context)).toByteArray()) }
+            "Backup saved."
+        }.getOrElse { "Couldn't save the backup." }
+    }
+    val importLauncher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val text = runCatching { context.contentResolver.openInputStream(uri)?.use { s -> s.readNBytesCompat(app.show.tv.data.Backup.MAX_BYTES + 1) } }.getOrNull()
+            when (val r = text?.let { app.show.tv.data.Backup.import(it, app.show.tv.data.Backup.prefsOpener(context)) }) {
+                is app.show.tv.data.Backup.Result.Ok -> restartApp(context)
+                is app.show.tv.data.Backup.Result.Invalid -> backupMsg = r.reason
+                null -> backupMsg = "Couldn't read that file."
+            }
+        }
+    }
+    var guideNow by remember { mutableStateOf(System.currentTimeMillis()) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { while (true) { guideNow = System.currentTimeMillis(); kotlinx.coroutines.delay(60_000 - guideNow % 60_000) } }
+    val guide = remember(guideIndex, guideNow) { app.show.tv.ui.components.GuideSnapshot(guideIndex, guideNow) }
 
     var detail by remember { mutableStateOf<Channel?>(null) }
     var liveFilter by remember { mutableStateOf<LiveFilter?>(null) }
@@ -145,7 +171,7 @@ fun ShowRoot() {
     }
 
     // White content by default: 1.4's Scaffold supplied it, and without it titles and icons drew black.
-    CompositionLocalProvider(LocalUnavailableIds provides unavailable, androidx.compose.material3.LocalContentColor provides Color.White) {
+    CompositionLocalProvider(LocalUnavailableIds provides unavailable, app.show.tv.ui.components.LocalGuide provides guide, androidx.compose.material3.LocalContentColor provides Color.White) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val metrics = Metrics.forWidth(maxWidth)
         val useRail = maxWidth >= 600.dp
@@ -211,13 +237,27 @@ fun ShowRoot() {
 
     }
 
-    if (showSettings) SettingsSheet(
+    if (showSettings && parental.locked) app.show.tv.ui.components.PinDialog(onUnlock = graph.parentalStore::unlock, onDismiss = { showSettings = false })
+    else if (showSettings) SettingsSheet(
         settings = settings, onDismiss = { showSettings = false },
         onPlaylistUrl = vm::setPlaylistUrl, onHideGeo = vm::setHideGeoBlocked,
         onHideUnavailable = vm::setHideUnavailable, onClearHistory = vm::clearHistory,
         onExtraSources = vm::setExtraSources,
         onEmbeds = { vm.setEmbeds(it) },
         onSource = { vm.setSource(it); showSettings = false },
+        guide = guideConfig, guideStatus = guideStatus,
+        onToggleGuideCountry = graph.guideStore::toggleCountry,
+        onGuideUrl = graph.guideStore::setCustomUrl,
+        extra = {
+            androidx.compose.material3.HorizontalDivider(Modifier.padding(vertical = 18.dp), color = Color.White.copy(alpha = 0.08f))
+            app.show.tv.ui.components.ParentalSettings(parental, graph.parentalStore,
+                remember(state.catalog, parental.lockedCategories) { (state.catalog.categories + parental.lockedCategories).distinct().sorted() },
+                onLock = { showSettings = false })
+            androidx.compose.material3.HorizontalDivider(Modifier.padding(vertical = 18.dp), color = Color.White.copy(alpha = 0.08f))
+            app.show.tv.ui.components.BackupSettings(backupMsg,
+                onExport = { runCatching { exportLauncher.launch("show-backup.json") }.onFailure { backupMsg = "This device has no file picker for backups." } },
+                onImport = { runCatching { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }.onFailure { backupMsg = "This device has no file picker for backups." } })
+        },
     )
 
     detail?.let { ch ->
@@ -229,7 +269,25 @@ fun ShowRoot() {
             onToggleList = actions.toggleList,
             onOpen = { detail = it },
             relatedTitle = state.catalog.relatedTitle(ch),
+            onHide = { graph.parentalStore.hide(it); detail = null },
+            schedule = remember(ch, guideIndex, guideNow) { guideIndex.programmes(ch.tvgId).filter { it.stop > guideNow }.take(8) },
+            now = guideNow,
         )
     }
 }
 
+
+/** Reads at most [limit] bytes as UTF-8 (InputStream.readNBytes needs API 33). */
+private fun java.io.InputStream.readNBytesCompat(limit: Int): String {
+    val out = java.io.ByteArrayOutputStream(); val buf = ByteArray(16 * 1024); var total = 0
+    while (total < limit) { val n = read(buf, 0, minOf(buf.size, limit - total)); if (n < 0) break; out.write(buf, 0, n); total += n }
+    return out.toString(Charsets.UTF_8.name())
+}
+
+/** Restarts into a fresh process so every store re-reads restored preferences. */
+private fun restartApp(context: android.content.Context) {
+    val intent = android.content.Intent(context, MainActivity::class.java)
+        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)
+    context.startActivity(intent)
+    Runtime.getRuntime().exit(0)
+}

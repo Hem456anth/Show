@@ -201,6 +201,14 @@ class PlayerActivity : ComponentActivity() {
                 val auto = ui.autoQuality?.let { "Auto ${it}p" }
                 Text(listOfNotNull("LIVE", ch.primaryCategory, ch.resolution, ch.protocol.label, audio, auto).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall, color = ShowColors.Mist)
+                // TV guide (2.0.0): what's on now and next, when a guide covers this channel.
+                val guide by appGraph.epg.index.collectAsStateWithLifecycle()
+                val nn = guide.nowNext(ch.tvgId, System.currentTimeMillis())
+                if (!nn.isEmpty) Text(
+                    listOfNotNull(nn.now?.let { "Now: ${it.title} (until ${app.show.tv.ui.components.guideTime(it.stop)})" },
+                        nn.next?.let { "Next: ${app.show.tv.ui.components.guideTime(it.start)} ${it.title}" }).joinToString("  ·  "),
+                    style = MaterialTheme.typography.bodySmall, color = Color.White, maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.testTag("player_guide"))
             }
             if (c.hasQueue()) {
                 IconButton(onClick = c::previous) { Icon(Icons.Rounded.SkipPrevious, "Previous channel", tint = Color.White) }

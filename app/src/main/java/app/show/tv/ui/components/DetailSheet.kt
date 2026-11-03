@@ -60,6 +60,11 @@ fun ChannelDetailSheet(
     onToggleList: (Channel) -> Unit,
     onOpen: (Channel) -> Unit,
     relatedTitle: String = "More like this",
+    /** Upcoming guide entries (2.0.0), the first one possibly on now. */
+    schedule: List<app.show.tv.data.Programme> = emptyList(),
+    /** Hides the channel everywhere (2.0.0); null hides the action. */
+    onHide: ((Channel) -> Unit)? = null,
+    now: Long = System.currentTimeMillis(),
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -105,6 +110,11 @@ fun ChannelDetailSheet(
                         Icon(if (inList) Icons.Rounded.Check else Icons.Rounded.Add, null)
                     }
                 }
+                onHide?.let { hide ->
+                    androidx.compose.material3.TextButton(onClick = { hide(channel) }, modifier = Modifier.testTag("detail_hide")) {
+                        Text("Hide this channel", color = ShowColors.Mist)
+                    }
+                }
                 Spacer(Modifier.height(18.dp))
                 Text(
                     buildString {
@@ -116,6 +126,29 @@ fun ChannelDetailSheet(
                     },
                     style = MaterialTheme.typography.bodyMedium, color = ShowColors.Mist,
                 )
+                if (schedule.isNotEmpty()) {
+                    Spacer(Modifier.height(18.dp))
+                    Text("TV guide", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                    Spacer(Modifier.height(8.dp))
+                    Column(Modifier.testTag("detail_guide"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        schedule.forEach { p ->
+                            val on = p.isOn(now)
+                            Row(verticalAlignment = Alignment.Top) {
+                                Text(if (on) "Now" else guideTime(p.start), style = MaterialTheme.typography.labelLarge,
+                                    color = if (on) Color.White else ShowColors.Mist, modifier = Modifier.width(76.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(p.title, style = MaterialTheme.typography.bodyLarge, color = Color.White, maxLines = 2)
+                                    if (on) {
+                                        androidx.compose.material3.LinearProgressIndicator(progress = { p.progress(now) },
+                                            modifier = Modifier.fillMaxWidth().padding(top = 4.dp).height(3.dp), color = Color.White, trackColor = Color.White.copy(alpha = 0.15f))
+                                        Text("Until ${guideTime(p.stop)}", style = MaterialTheme.typography.bodySmall, color = ShowColors.Mist)
+                                    }
+                                    p.description?.takeIf { on }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = ShowColors.Mist, maxLines = 3) }
+                                }
+                            }
+                        }
+                    }
+                }
                 Spacer(Modifier.height(14.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     channel.categories.filter { it != Channel.UNCATEGORISED }.forEach { Badge(it) }
