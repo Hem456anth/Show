@@ -3,11 +3,10 @@
 [![Android CI](https://github.com/Hem456anth/Show/actions/workflows/android.yml/badge.svg)](https://github.com/Hem456anth/Show/actions/workflows/android.yml)
 [![Latest release](https://img.shields.io/github/v/release/Hem456anth/Show)](https://github.com/Hem456anth/Show/releases/latest)
 
-> Version 1.8.0: Movies & Series gets TMDB collections, Studios & networks browse pages, audio/subtitle menus with remembered
-> languages, Fit/Fill/Zoom, playback speed, skip-intro markers from Jellyfin, Mark as watched and Trakt sync (see
-> `docs/MOVIES_1.8.md` and the audit in `docs/AUDIT_1.8.md`). There is no 1.7.0. 1.6.0 added the Movies tab.
+> **Version 2.0.0** (2026-11-03): a TV guide (what's on now and next), hide channels, a parental PIN and backup/restore,
+> chosen from a 12-competitor study (`docs/research/COMPETITORS_2.0.md`, audit in `docs/AUDIT_2.0.md`). Full history: `CHANGELOG.md`.
 >
-> 1.5.4: stricter Free-TV verification refreshed weekly, plus verified YouTube and Dailymotion live channels in their official players (see `docs/SOURCES_1.5.4.md`). 1.5.3: battery and lag audit. 1.5.2 fixed the grey overlay on the Home hero. 1.5.0: Zee channels fixed at the root (saved channels follow rotated links), an audio-track picker, smoother 1080p, verified Free-TV channels and a liquid-glass tab bar. See `CHANGELOG.md` and `docs/STREAMING_1.5.md`.
+> **Developers / AI agents:** start with [`CLAUDE.md`](CLAUDE.md) and [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md).
 
 ## Download
 
@@ -27,7 +26,10 @@ and a streaming core modelled on what VLC does (see `docs/VLC_ANALYSIS.md`), bui
 * **Live TV:** category chips, country and language dropdowns and a "Working only" chip over an adaptive poster grid
 * **Search:** ranked, accent-insensitive search by name, country, language or genre, with a category filter
 * **My List:** saved channels and watch history (clearable)
-* **Settings** (gear on Home): your own https M3U playlist, hide geo-blocked channels, working channels only, privacy and about
+* **Settings** (gear on Home): your own https M3U playlist, hide geo-blocked channels, working channels only, TV guide countries, hidden channels and parental PIN, backup/restore, privacy and about
+* **TV guide** (2.0): "Now" on channel cards, a schedule in channel details and now/next in the player, from epgshare01 country guides (up to four) or your own https XMLTV
+* **Hide channels and parental PIN** (2.0): hide any channel; a PIN locks Settings and hides the categories you choose
+* **Backup & restore** (2.0): My List, history, hidden channels, guide and settings to a file you keep; keys, tokens and the PIN are never included
 * **Dead-link memory:** channels that failed in the last 24 h are dimmed, badged OFFLINE and skipped when zapping. Backup links are tried before a channel counts as dead
 * **Player:** fullscreen immersive playback with live seek, an **Audio** picker for multilingual streams, subtitle and speed pickers, fit/zoom/stretch,
   channel zapping, picture-in-picture, a quality picker with automatic step-down after repeated stalls, a sleep timer, automatic recovery and clear error messages
@@ -62,7 +64,7 @@ export SHOW_KEYSTORE_PASSWORD=...  SHOW_KEY_ALIAS=show  SHOW_KEY_PASSWORD=...
 
 ## Continuous integration and releases
 
-`.github/workflows/android.yml` runs on every push and pull request:
+`.github/workflows/android.yml` runs on pushes to `main`, `v*` tags, pull requests and manual dispatch:
 
 1. **build:** JDK 17, the full unit/Robolectric suite, then the R8-minified release APK, `apksigner verify` and SHA-256 sums (uploaded as artifacts).
 2. **install-smoke:** boots an API 34 emulator, `adb install`s the APK, launches `MainActivity`, waits 25 s, checks the process is
@@ -70,7 +72,7 @@ export SHOW_KEYSTORE_PASSWORD=...  SHOW_KEY_ALIAS=show  SHOW_KEY_PASSWORD=...
 3. **release** (tags `v*` only): publishes a GitHub Release with the APK, `SHA256SUMS.txt` and the CHANGELOG section as notes.
 
 To cut a release: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a CHANGELOG entry, then
-`git tag v1.4.1 && git push origin v1.4.1`. For release signing in CI add the repository secrets `SHOW_KEYSTORE_BASE64`
+`git tag vX.Y.Z && git push origin vX.Y.Z`. For release signing in CI add the repository secrets `SHOW_KEYSTORE_BASE64`
 (`base64 -w0 show-release.jks`), `SHOW_KEYSTORE_PASSWORD`, `SHOW_KEY_ALIAS` and `SHOW_KEY_PASSWORD`.
 
 **ARM64 Linux hosts** (Google ships x86-64 `aapt2` only): install `qemu-user` + amd64 libc and point
@@ -92,6 +94,10 @@ delivered APK was built.
 | `Release15Test` (`RotatedLinkTest`, `ExtraSourcesTest`, `AudioTracksTest`) | saved channels following rotated links, Free-TV allowlist and merge, audio labels and listing, adaptive step-down, live speed |
 | `NavigationUiTest` | Compose UI: bottom nav across all tabs, category chips, search results, detail sheet → My List → Player launch, tablet navigation rail |
 | `Release160Test`, `Release160UiTest` | Movies & Series providers (Archive rights filter, TMDB, Jellyfin), library/progress, settings, repository, Movies tab UI flow |
+| `PlayerLaunchRegressionTest`, `SourcesIntegrationTest` | player launch regressions; parsing and enrichment of every official source snapshot |
+| `Release153Test`, `Release154Test` | background/battery behaviour; embeds, allowlist store, Free-TV verification data |
+| `Release190Test` | VOD buffer presets, retry policy, rendition health, error wording |
+| `Release200Test`, `Release200ViewModelTest` | XMLTV parsing and now/next, guide settings and cache, hidden channels, PIN lock, backup round-trip, hiding in the ViewModel |
 | `Release180Test`, `Release180UiTest` | TMDB collections and studio/network discover paging, audio/subtitle track logic, picture modes, Trakt device flow / refresh / scrobble / sync requests, Jellyfin subtitles and segments, secret storage, new settings; Studios UI |
 
 Live stream reachability probe (no decoding): `python3 tools/probe_streams.py --sample 80`.
@@ -101,8 +107,15 @@ Re-verify Free-TV before a release: `python3 tools/verify_extra_sources.py && YT
 
 ## Project layout and design
 
-See `docs/ARCHITECTURE.md` (modules, data flow, recovery state machine, security, memory) and
-`docs/VLC_ANALYSIS.md` (REA evidence and the VLC-to-Show mapping).
+| Document | Contents |
+|---|---|
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | modules, data flow, recovery, guide, security, visual system |
+| [`FEATURES.md`](FEATURES.md) | every feature, its code location and verification state |
+| [`API.md`](API.md) / [`DATABASE.md`](DATABASE.md) | external endpoints and credentials / on-device storage |
+| [`SETUP.md`](SETUP.md) / [`CONTRIBUTING.md`](CONTRIBUTING.md) | environment, CI, debugging / workflow, coding and test rules |
+| [`ROADMAP.md`](ROADMAP.md) / [`TASKS.md`](TASKS.md) | priorities / next tasks, known bugs, limitations |
+| [`DECISIONS.md`](DECISIONS.md) | technical and content decisions |
+| `docs/` | per-release design notes, audits, research (`docs/VLC_ANALYSIS.md`: REA evidence and the VLC-to-Show mapping) |
 
 ## Legal
 

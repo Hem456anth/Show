@@ -1,6 +1,10 @@
 # Changelog
 
-## 2.0.0 (2026-11-03)
+## Unreleased
+- Documentation package for continuing development: `CLAUDE.md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md` (moved from `docs/` and rewritten for 2.0), `FEATURES.md`, `ROADMAP.md`, `TASKS.md`, `API.md`, `DATABASE.md`, `SETUP.md`, `CONTRIBUTING.md`, `DECISIONS.md`; README updated. No app code changed.
+
+## 2.0.0 (2026-11-03): TV guide, hidden channels, parental PIN, backup
+Version code 15.
 Competitor-led upgrade. Research: `docs/research/COMPETITORS_2.0.md`; audit, fixes and roadmap: `docs/AUDIT_2.0.md`.
 - **TV guide**: what's on now and next on channel cards, a schedule in channel details and a now/next line in the live player.
   Country guides from epgshare01 (up to four; defaults to your device's country) or your own https XMLTV address. Cached for
