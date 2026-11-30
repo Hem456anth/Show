@@ -136,14 +136,6 @@
   "result": "skipped: no YT_API_KEY"
  },
  {
-  "name": "RTV USK",
-  "group": "Bosnia and Herzegovina",
-  "source_url": "https://www.youtube.com/@rtvusk/live",
-  "kind": "youtube",
-  "embed_url": null,
-  "result": "skipped: no YT_API_KEY"
- },
- {
   "name": "SBT",
   "group": "Brazil",
   "source_url": "https://www.youtube.com/watch?v=ABVQXgr2LW4",
@@ -176,25 +168,9 @@
   "result": "skipped: no YT_API_KEY"
  },
  {
-  "name": "Z1",
+  "name": "HRT 4",
   "group": "Croatia",
-  "source_url": "https://www.youtube.com/@z1televizija/live",
-  "kind": "youtube",
-  "embed_url": null,
-  "result": "skipped: no YT_API_KEY"
- },
- {
-  "name": "TV Dalmacija",
-  "group": "Croatia",
-  "source_url": "https://www.youtube.com/channel/UCvNIJIY4CM-T28UQgbUE4rQ/live",
-  "kind": "youtube",
-  "embed_url": null,
-  "result": "skipped: no YT_API_KEY"
- },
- {
-  "name": "N1 Hrvatska",
-  "group": "Croatia",
-  "source_url": "https://www.youtube.com/@N1_Hrvatska/live",
+  "source_url": "https://www.youtube.com/@HRT_vijesti/live",
   "kind": "youtube",
   "embed_url": null,
   "result": "skipped: no YT_API_KEY"
